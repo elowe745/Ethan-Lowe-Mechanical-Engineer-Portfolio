@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Surgical Drill Life-Cycle Tester — Ethan Lowe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a class="brand" href="index.html">ETHAN LOWE</a>
+    <div class="links">
+      <a href="index.html#intro">Intro</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- PROJECT HERO -->
+    <header class="section project-hero is-visible">
+      <div class="inner">
+        <a class="breadcrumb" href="index.html#projects">← Back to projects</a>
+        <span class="eyebrow">PROJECT / SPONSORED BY MEDTRONIC ENT</span>
+        <h1>Automated Surgical Drill<br>Life-Cycle Tester</h1>
+        <div class="project-hero-video">
+          <video src="Frame_V4.mp4" autoplay muted loop playsinline></video>
+        </div>
+
+        <div class="summary-box">
+          <p>Medtronic's ENT division sponsored this project to replace slow, manual life-cycle testing of the M5 microdebrider with a semi-automated fixture. The brief: position the handpiece at clinically relevant angles, rotate its thumbwheel automatically between cuts, run two predefined test modes (Ethmoidectomy and Frontal Drill Out), and log motor current, temperature, and irrigation data — all within a 24"×24"×72" footprint, a 10 kg payload limit, and a $30,000 budget, while meeting EN ISO 12100, EN 13849, and IEC 62061 safety standards.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- REQUIREMENTS -->
+    <section class="section panel-dark">
+      <div class="inner">
+        <span class="eyebrow">REQUIREMENTS</span>
+        <h2>Design Requirements &amp; Constraints</h2>
+
+        <div class="req-grid">
+          <div class="req-group">
+            <h3>Functional Requirements</h3>
+            <ul>
+              <li>Positions the M5 microdebrider at repeatable angular positions for burs (0°, 15°, 40°, 70°) and blades (0°, 40°, 60°, 90°), each within ±1°.</li>
+              <li>Automatically rotates the microdebrider's thumbwheel a full 360° per test cycle with no manual input.</li>
+              <li>Interfaces with standard M5 components — driver board, irrigation assembly, vacuum lines, aspirator tubing — without disrupting normal operation.</li>
+              <li>Provides a GUI for selecting between two test modes: Ethmoidectomy and Frontal Drill Out.</li>
+              <li>Rigidly secures the test material so it stays in continuous contact with the cutting end throughout testing.</li>
+              <li>Maintains irrigation flow at 5 cc/min (Ethmoidectomy) or 30 cc/min (Frontal Drill Out), within ±0.5 cc/min.</li>
+            </ul>
+          </div>
+
+          <div class="req-group">
+            <h3>Safety &amp; Sanitation</h3>
+            <ul>
+              <li>Detects and flags predefined fault conditions during testing — verified by disconnecting a sensor mid-cycle and confirming the system catches it.</li>
+              <li>Continuously displays the current operating state (auto, manual, run, stop, reset) via the GUI.</li>
+              <li>A pressure switch flags a vacuum clog at −26 inHg (±X) — verified by intentionally clogging the line and confirming the indicator trips at setpoint.</li>
+              <li>An always-accessible E-stop immediately halts operation, with clear visual labeling.</li>
+              <li>Fully enclosed in a guarded structure (structural framing + polycarbonate panels) separating operators from moving parts, cutting tools, fluids, and debris.</li>
+              <li>A door safety switch blocks operator entry until the system reaches a complete stop.</li>
+              <li>Documented SOP for cleaning and sanitation; electrical components isolated from fluid exposure.</li>
+              <li>Follows EN ISO 12100, EN 13849, and IEC 62061 functional-safety standards.</li>
+            </ul>
+          </div>
+
+          <div class="req-group">
+            <h3>Software &amp; Data Acquisition</h3>
+            <ul>
+              <li>Computer-integrated data collection over CAN bus.</li>
+              <li>Records motor current throughout each test operation.</li>
+              <li>Records temperature at three thermocouple locations — distal, mid, and proximal — on the microdebrider.</li>
+              <li>Uses NI USB-6421 (DAQ) and USB-8502 (CAN) modules for communication and acquisition.</li>
+              <li>Programmed and operated via Igus Robot Control (iRC), LabVIEW, and Microsoft Excel.</li>
+            </ul>
+          </div>
+
+          <div class="req-group">
+            <h3>Design Constraints</h3>
+            <ul>
+              <li>Test workspace limited to the Igus XYZ gantry's 150×225×200 mm range.</li>
+              <li>Gantry payload capped at 10 kg (22 lb).</li>
+              <li>Overall machine footprint ≤ 24" × 24" × 72".</li>
+              <li>M5 handpiece cannot be physically modified under any circumstances.</li>
+              <li>Control computer must comply with Medtronic's IT network policies.</li>
+              <li>Total project budget capped at $30,000, verified against a bill of materials.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBSYSTEMS -->
+    <section class="section">
+      <div class="inner">
+        <span class="eyebrow">SUBSYSTEMS</span>
+        <h2>Fixture Breakdown</h2>
+        <div class="subsystem-grid">
+
+          <article class="subsystem-card">
+            <h3 class="subsystem-title">Chicken Fixture</h3>
+            <div class="subsystem-image">
+              <img src="chicken-fixture.jpg" alt="CAD drawing of the magnetic chicken fixture with top and bottom material frames and neodymium magnets">
+            </div>
+            <p class="subsystem-desc">Two interchangeable systems handle the test material: a magnetic fixture with disposable weigh boats for raw chicken, and a mechanical vise for synthetic bone. Two magnetically-coupled frames — one mounted below the gantry workspace, one above — hold the weigh boats in a fixed, repeatable position so the program's coordinates stay accurate run to run. Each chicken sample is cut to a standard 2 × 2 × 0.5 in. block and bonded into its weigh boat to prevent shifting. For frontal drill-out testing, the magnetic fixture swaps out for a mechanical vise bolted into the same mounting location to rigidly clamp the bone specimen.</p>
+          </article>
+
+          <article class="subsystem-card">
+            <h3 class="subsystem-title">Frame</h3>
+            <div class="subsystem-image">
+              <img src="frame-assembly.jpg" alt="CAD drawing of the welded stainless steel and 80/20 aluminum test fixture frame on casters">
+            </div>
+            <p class="subsystem-desc">A hybrid structure: welded 304 stainless steel rectangular tubing for the lower half, mounted on self-leveling casters, topped with a lab-grade countertop and an 80/20 aluminum-extrusion upper section. The denser steel handles static and dynamic loading at the base, while the lighter aluminum top keeps the center of gravity low. T-slotted aluminum lets polycarbonate guarding mount directly to the frame as a safety barrier, with elevating beams lifting the gantry about a foot above the tabletop so it sits directly over the material fixture, keeping electronics clear of the work area.</p>
+          </article>
+
+          <article class="subsystem-card">
+            <h3 class="subsystem-title">Rotating Thumbwheel Rack</h3>
+            <div class="subsystem-image">
+              <img src="thumbwheel-rack.jpg" alt="CAD drawing of the T-slotted enclosure housing the rotating thumbwheel rack mechanism">
+            </div>
+            <p class="subsystem-desc">A rack-and-pinion mechanism drives the M5 handpiece's thumbwheel — a custom rack machined to match the thumbwheel's geometry, mounted near the gantry's Z-axis arm. It engages the thumbwheel during the 29-second gap between cutting cycles, rotating it a full 360° without interrupting the drilling sequence, while staying clear of the cutting path and accessible for adjustment.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="section panel-dark contact-section">
+    <div class="contact-inner">
+      <span class="eyebrow">CONTACT</span>
+      <h2>Let's build something.</h2>
+      <p>Have a part that needs an engineer, or a team that needs another hand on the floor? I'd like to hear about it.</p>
+      <a class="release-btn" href="#">Download résumé (PDF)</a>
+      <div class="footer-links">
+        <a href="mailto:Elowe745@gmail.com">Email</a>
+        <a href="tel:9103687103">(910) 368-7103</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div class="copyright">© 2026 Ethan Lowe</div>
+    </div>
+  </footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    sections.forEach(s => s.classList.add('is-visible'));
+    document.querySelectorAll('video').forEach(v => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(s => revealObserver.observe(s));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gear Reduction Box — Ethan Lowe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a class="brand" href="index.html">ETHAN LOWE</a>
+    <div class="links">
+      <a href="index.html#intro">Intro</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <header class="section project-hero is-visible">
+      <div class="inner">
+        <a class="breadcrumb" href="index.html#projects">← Back to projects</a>
+        <span class="eyebrow">PROJECT / UNF EML4501 — MACHINE DESIGN</span>
+        <h1>Gear Reduction Box</h1>
+        <div class="project-hero-video">
+          <img src="gearbox-assembly.jpg" alt="SolidWorks model of the completed two-stage spur and helical gearbox assembly inside its enclosure">
+        </div>
+        <div class="summary-box">
+          <p>Designed a compact two-stage gearbox to drive a warehouse conveyor belt — reducing a 1 hp, 1800 RPM motor down to 282 RPM output while increasing torque to move a 225 kg distributed load at 0.75 m/s. The design required selecting and sizing all components through power, torque, gear ratio, shaft stress, and bearing load calculations, then verifying each result before producing a complete SolidWorks assembly and parts list.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- DESIGN REQUIREMENTS -->
+    <section class="section panel-dark">
+      <div class="inner">
+        <span class="eyebrow">DESIGN REQUIREMENTS</span>
+        <h2>System Parameters</h2>
+        <div class="req-grid">
+          <div class="req-group">
+            <h3>Conveyor Specifications</h3>
+            <ul>
+              <li>Belt speed: 0.75 m/s — equivalent to a person carrying a heavy box.</li>
+              <li>Maximum distributed load: 225 kg (15 packages × 15 kg each).</li>
+              <li>Belt width: 0.50 m; working length: 7.5 m (15 m total including return).</li>
+              <li>Driving drum diameter: 2 in. (50.8 mm), selected from available off-the-shelf rollers.</li>
+              <li>16 additional support rollers required beyond the driven head pulley.</li>
+            </ul>
+          </div>
+          <div class="req-group">
+            <h3>Gearbox Requirements</h3>
+            <ul>
+              <li>Required output torque: 18.2 N·m at 282 RPM.</li>
+              <li>Gear ratio: 6:1 (1800 RPM input → ~282 RPM output).</li>
+              <li>Service factor: 1.50 — heavy duty, over 10 hrs/day, 7 days/week.</li>
+              <li>Design life: minimum 3 years (26,280 hours) of continuous operation.</li>
+              <li>Compact enclosure: minimum 3" × 3.09" × 4.22".</li>
+              <li>All components sourced from McMaster-Carr; total BOM under budget.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEARTRAIN DESIGN -->
+    <section class="section">
+      <div class="inner">
+        <span class="eyebrow">GEARTRAIN DESIGN</span>
+        <h2>Two-Stage Spur &amp; Helical Drive</h2>
+        <div class="narrative-grid">
+          <div class="narrative-text">
+            <p>The 6:1 ratio is achieved across two stages: a 25-tooth spur gear driving a 50-tooth spur gear (2:1 stage), connected via an intermediate shaft to a 16-tooth helical gear driving a 48-tooth helical gear (3:1 stage). The ratio was verified as (50 × 48) / (25 × 16) = 6.</p>
+            <p>Helical gears were chosen for the output stage because their larger contact surface area distributes the peak torque load more evenly across the teeth. An interference check was performed on both stages — though a revaluation of the initial gear selection identified that the corrected tooth counts should be 16T, 32T, 11T, and 33T to fully eliminate interference.</p>
+          </div>
+          <div class="narrative-image">
+            <img src="gearbox-geartrain.jpg" alt="SolidWorks 3D render of the two-stage spur and helical geartrain showing meshing gears on the intermediate shaft">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAD & ENCLOSURE -->
+    <section class="section panel-dark">
+      <div class="inner">
+        <span class="eyebrow">CAD &amp; ENCLOSURE</span>
+        <h2>SolidWorks Model</h2>
+        <div class="narrative-grid reverse">
+          <div class="narrative-text">
+            <p>Gear models were imported into SolidWorks and assembled to verify clearances and establish the enclosure dimensions. The final housing is a compact rectangle (3" × 3.09" × 4.22") with bore cutouts on the left face for the motor input shaft and the right face for the conveyor roller output shaft.</p>
+            <p>Three flange-mount bearings support the input, intermediate, and output shafts. The intermediate shaft diameter was sized to 5/8" using the Goodman Criteria — slightly larger than the initial 1/2" estimate — after a full bending and torsion analysis placed the critical stress location at the helical pinion (Gear 3) with a total alternating stress of 15.58 kpsi.</p>
+          </div>
+          <div class="narrative-image">
+            <img src="gearbox-cad.jpg" alt="2D SolidWorks engineering drawing showing side and front views of the geartrain assembly with dimensions">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS -->
+    <section class="section">
+      <div class="inner">
+        <span class="eyebrow">ANALYSIS</span>
+        <h2>Stress &amp; Safety Calculations</h2>
+        <ul class="methods-list">
+          <li><strong>Power &amp; motor sizing:</strong> required motor power calculated at 358 W (0.48 hp); a 1 hp motor was selected to provide headroom, with 537 W demand after applying the 1.5× service factor.</li>
+          <li><strong>Gear ratio:</strong> output angular speed derived from drum geometry (ω = 29.5 rad/s → 282 RPM), giving a required reduction of 1800/282 ≈ 6:1.</li>
+          <li><strong>Gear bending safety factor (AGMA):</strong> analyzed on the smallest, highest-torque gear (16T helical pinion) using Grade 2 steel at 300 BHN; calculated factor of safety in bending = 298 — well above the required margin, suggesting material or size could be optimized in a follow-up revision.</li>
+          <li><strong>Shaft sizing (Goodman Criteria):</strong> maximum bending stress 15.58 kpsi and torsional stress 2.19 kpsi at Gear 3; shaft sized to 5/8" with Gerber safety factor n = 1.44.</li>
+          <li><strong>Keyway check:</strong> tangential force on the output helical gear keyway verified against yield and yield-shear strength of 1045 CD steel; safety factors in axial stress (n = 48.9) and shear (n = 56.4) confirmed no failure.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="section panel-dark contact-section">
+    <div class="contact-inner">
+      <span class="eyebrow">CONTACT</span>
+      <h2>Let's build something.</h2>
+      <p>Have a part that needs an engineer, or a team that needs another hand on the floor? I'd like to hear about it.</p>
+      <a class="release-btn" href="#">Download résumé (PDF)</a>
+      <div class="footer-links">
+        <a href="mailto:Elowe745@gmail.com">Email</a>
+        <a href="tel:9103687103">(910) 368-7103</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div class="copyright">© 2026 Ethan Lowe</div>
+    </div>
+  </footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    sections.forEach(s => s.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(s => revealObserver.observe(s));
+  }
+</script>
+</body>
+</html>

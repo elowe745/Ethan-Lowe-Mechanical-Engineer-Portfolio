@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethan Lowe — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a class="brand" href="#intro">ETHAN LOWE</a>
+    <div class="links">
+      <a href="#intro" data-target="intro">Intro</a>
+      <a href="#projects" data-target="projects">Projects</a>
+      <a href="#contact" data-target="contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- INTRO -->
+  <header id="intro" class="section hero is-visible">
+    <div class="inner">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow">MECHANICAL ENGINEER</span>
+          <h1>Hi, I'm<br>Ethan Lowe.</h1>
+          <p class="bio">
+            I'm a mechanical engineering graduate from the University of North Florida (GPA 3.50), where I also served as President of the UNF Surf Team and Club. My background spans duty-gear R&amp;D at Safariland and water/wastewater system design at Dewberry Engineering, alongside personal projects ranging from patient-specific medical implants to automated test rigs. I like the part of the job where a SolidWorks model becomes a part you can hold, test, and refine.
+          </p>
+          <div class="interest-tags">
+            <span>Surfing</span>
+            <span>3D Printing</span>
+            <span>CAD Modeling</span>
+            <span>Manufacturing</span>
+          </div>
+          <div class="contact-row">
+            <a href="mailto:Elowe745@gmail.com">Elowe745@gmail.com</a>
+            <a href="tel:9103687103">(910) 368-7103</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Jacksonville, FL</a>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simple line drawing of an L-shaped mounting bracket">
+            <g fill="none" stroke="#4F6566" stroke-width="1.5" opacity="0.8">
+              <path d="M30,30 L190,30 L190,90 L110,90 L110,160 L30,160 Z" stroke-width="2"/>
+              <circle cx="60" cy="60" r="7"/>
+              <circle cx="160" cy="60" r="7"/>
+              <circle cx="60" cy="130" r="7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PROJECTS -->
+    <section id="projects" class="section panel-dark">
+      <div class="inner">
+        <span class="eyebrow">PROJECTS</span>
+        <h2>Selected Work</h2>
+        <div class="project-grid">
+
+          <article class="project-card">
+            <h3 class="project-title">Automated Surgical Drill Life-Cycle Tester</h3>
+            <div class="project-image">
+              <video src="Frame_V4.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <p class="project-desc">Medtronic's ENT division needed faster, more consistent life-cycle testing for powered instruments like the M5 microdebrider, which had relied on slow, manual test stands to assess motor durability, drive mechanism wear, and irrigation reliability. I led the mechanical design of a semi-automated SolidWorks apparatus that reproduces clinically relevant loading and usage patterns with minimal operator involvement, pairing it with LabVIEW data acquisition to shorten verification timelines and improve the repeatability of test data.</p>
+            <a class="project-link" href="project-surgical-drill.html">View full project →</a>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Mandibular Reconstruction</h3>
+            <div class="project-image"><img src="mandible-outcome.jpg" alt="3D-printed mandible reconstruction model"></div>
+            <p class="project-desc">Designed patient-specific mandibular implants using Slicer 3D for CT-based segmentation, ensuring anatomical accuracy through detailed tolerance analysis, and documented a step-by-step SOP for the design and surgical workflow.</p>
+            <a class="project-link" href="project-mandible-reconstruction.html">View full project →</a>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Gear Reduction Box</h3>
+            <div class="project-image"><img src="gearbox-assembly.jpg" alt="SolidWorks model of the completed two-stage gearbox assembly in enclosure"></div>
+            <p class="project-desc">Designed a two-stage spur and helical geartrain achieving a 6:1 reduction for a warehouse conveyor system, selecting and sizing all components through power, torque, gear ratio, and shaft stress calculations, then modeled the full assembly in SolidWorks.</p>
+            <a class="project-link" href="project-gearbox.html">View full project →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="section contact-section">
+    <div class="contact-inner">
+      <span class="eyebrow">CONTACT</span>
+      <h2>Let's build something.</h2>
+      <p>Have a part that needs an engineer, or a team that needs another hand on the floor? I'd like to hear about it.</p>
+      <a class="release-btn" href="Ethan_Lowe_Resume.pdf" download="Ethan_Lowe_Resume.pdf">Download résumé (PDF)</a>
+      <div class="footer-links">
+        <a href="mailto:Elowe745@gmail.com">Email</a>
+        <a href="tel:9103687103">(910) 368-7103</a>
+        <a href="#">LinkedIn</a>
+      </div>
+      <div class="copyright">© 2026 Ethan Lowe</div>
+    </div>
+  </footer>
+
+<script>
+  const sections = document.querySelectorAll('.section');
+  const navlinks = document.querySelectorAll('.topnav .links a');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    sections.forEach(s => s.classList.add('is-visible'));
+    document.querySelectorAll('.project-image video').forEach(v => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(s => revealObserver.observe(s));
+  }
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`.links a[data-target="${entry.target.id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navlinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
